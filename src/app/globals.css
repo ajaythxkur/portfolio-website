@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-anton), Impact, sans-serif;
+    --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+    --font-mono: var(--font-space-mono), ui-monospace, monospace;
+    --tracking-heading: -0.01em;
+    --animate-marquee: marquee 55s linear infinite;
+    --animate-pop: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+    --animate-from-left: from-left 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+    --animate-from-right: from-right 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+
+    @keyframes marquee {
+      to { transform: translateX(-100%); }
+    }
+    @keyframes pop {
+      from { transform: scale(0.7) rotate(-6deg); }
+    }
+    @keyframes from-left {
+      from { transform: translateX(-60vw); }
+    }
+    @keyframes from-right {
+      from { transform: translateX(60vw); }
+    }
+    --color-poster-yellow: var(--poster-yellow);
+    --color-poster-orange: var(--poster-orange);
+    --color-poster-blue: var(--poster-blue);
+    --color-poster-red: var(--poster-red);
+    --color-poster-green: var(--poster-green);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The site has one theme: a black poster on a yellow page. */
+:root {
+    color-scheme: dark;
+
+    --poster-yellow: #f4cb38;
+    --poster-orange: #ff5500;
+    --poster-blue: #00c2ff;
+    --poster-red: #ff4d4d;
+    --poster-green: #3ddc84;
+
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #141518;
+    --card-foreground: #ffffff;
+    --popover: #141518;
+    --popover-foreground: #ffffff;
+    --primary: var(--poster-yellow);
+    --primary-foreground: #000000;
+    --secondary: #24262c;
+    --secondary-foreground: #ffffff;
+    --muted: #1c1d22;
+    --muted-foreground: #b4b4bd;
+    --accent: var(--poster-orange);
+    --accent-foreground: #000000;
+    --destructive: var(--poster-red);
+    --border: rgb(255 255 255 / 20%);
+    --input: rgb(255 255 255 / 28%);
+    --ring: var(--poster-blue);
+    --radius: 0rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-poster-yellow text-foreground;
+    }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-ring;
+    }
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans motion-safe:scroll-smooth;
+    }
+}
+
+/*
+  Hard offset shadows. Pair with a shadow colour, e.g. "hard-shadow shadow-poster-yellow".
+  These are not named "shadow-*" because cn() would drop the size when a colour follows it.
+*/
+@utility hard-shadow-sm {
+  box-shadow: 3px 3px 0 0 var(--tw-shadow-color);
+}
+@utility hard-shadow {
+  box-shadow: 6px 6px 0 0 var(--tw-shadow-color);
+}
+@utility hard-shadow-lg {
+  box-shadow: 10px 10px 0 0 var(--tw-shadow-color);
+}
+
+/* Lifts off its hard shadow on hover, then presses flat when clicked. */
+@utility poster-press {
+  &:hover {
+    translate: -2px -2px;
+    box-shadow: 5px 5px 0 0 var(--tw-shadow-color);
+  }
+  &:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 0 var(--tw-shadow-color);
+  }
+}
+
+/*
+  Slides an element up into place as it scrolls into view. It never hides
+  anything, and browsers without scroll-driven animations show it in place.
+*/
+@utility scroll-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: scroll-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes scroll-rise {
+  from { transform: translateY(5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
