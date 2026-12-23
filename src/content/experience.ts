@@ -26,7 +26,7 @@ export const roles: Role[] = [
     company: "Independent",
     title: "Blockchain engineer",
     start: "2024-06",
-    end: "2025-06",
+    end: "2025-04",
     points: [
       "Wrote smart contracts in Move, Solidity and Rust with Anchor.",
       "Built an indexer SDK in async Rust that turns blockchain events into usable data.",
